@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#76609b">
+<meta name="description" content="A gentle daily companion to create space, reset, and return to what matters.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Space Reset | Calm With Mark</title>
+<style>
+:root{--ink:#30283c;--muted:#766d80;--purple:#7963a0;--lav:#eee8f7;--paper:#fbf9fd;--line:#e6dfed;--white:#fff;--green:#527b65}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:760px;margin:auto;padding:22px 20px 8px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--purple);font-size:1.05rem}.by{font-size:.75rem;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:12px 20px 40px}.welcome{background:linear-gradient(135deg,#eee7f8,#f7f2fb);border-radius:24px;padding:26px;margin:10px 0 18px}
+h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.1;margin:8px 0 12px}h2{font-size:1.25rem;margin:0 0 8px}p{margin:6px 0;color:var(--muted)}
+.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0}
+nav button{padding:11px 5px;border:1px solid var(--line);background:white;border-radius:12px;color:var(--muted);font-weight:650}
+nav button.active{background:var(--purple);color:white;border-color:var(--purple)}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 5px 20px #35234a08}
+button,.btn{cursor:pointer;border:0;border-radius:13px;padding:13px 17px;background:var(--purple);color:white;font-weight:700;font-size:.95rem}
+button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:var(--lav);color:var(--purple)}.quiet{background:transparent;color:var(--purple);border:1px solid var(--line)}
+.full{width:100%}.choices{display:grid;gap:9px;margin:12px 0}.choice{display:block;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);font-weight:550}.choice.selected{border:2px solid var(--purple);background:#f7f3fb}
+label{display:block;font-weight:650;margin:14px 0 6px}textarea,input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.stepnum{width:106px;height:106px;border-radius:50%;background:var(--lav);display:grid;place-items:center;margin:14px auto;color:var(--purple);font-size:1.6rem;font-weight:800}
+.progress{height:6px;background:#eee9f3;border-radius:9px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;background:var(--purple);transition:width .2s}
+.small{font-size:.82rem}.muted{color:var(--muted)}.success{color:var(--green);font-weight:700}.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px}
+@media(min-width:620px){.welcome{padding:34px}.card{padding:25px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">SPACE RESET</div><div class="by">by Calm With Mark</div></div><span class="small muted">YOUR DAILY SPACE</span></header>
+<main>
+<section class="welcome">
+<div class="eyebrow">A moment for yourself</div>
+<h1>You don't have to rush.</h1>
+<p>Create a little space. Notice where you are. Then choose what matters next.</p>
+</section>
+<nav aria-label="Main navigation">
+<button class="active" data-tab="home">Today</button><button data-tab="reset">Reset</button><button data-tab="focus">Focus</button><button data-tab="reflect">Reflect</button>
+</nav>
+<section id="home" class="panel">
+<div class="card">
+<div class="eyebrow">Start here</div><h2>How are you arriving today?</h2>
+<p>There is no right answer. Just notice what is present.</p>
+<div class="choices" id="moods">
+<button class="choice" data-value="Calm and present">Calm and present</button>
+<button class="choice" data-value="Mentally overwhelmed">Mentally overwhelmed</button>
+<button class="choice" data-value="Easily distracted">Easily distracted</button>
+<button class="choice" data-value="Tired and drained">Tired and drained</button>
+</div>
+<p id="moodSaved" class="small success"></p>
+<button class="full" onclick="showTab('reset')">Continue to my reset</button>
+</div>
+<div class="card"><div class="eyebrow">A gentle reminder</div><h2>Awareness before action.</h2><p>You don't need to fix everything at once. Start by noticing what is happening, without judging yourself.</p></div>
+</section>
+<section id="reset" class="panel hidden">
+<div class="card">
+<div class="eyebrow">Your guided reset</div><div class="progress"><span id="resetProgress" style="width:33%"></span></div>
+<div class="stepnum" id="stepNumber">1 / 3</div><h2 id="stepTitle">Pause</h2><p id="stepText">Stop for a moment. You don't need to solve everything right now.</p>
+<p class="small muted" id="stepPrompt">Let your body settle. There is no need to force anything.</p>
+<div class="row" style="margin-top:20px"><button class="secondary" id="backStep" disabled>Back</button><button id="nextStep">Next</button></div>
+<p class="small muted" style="margin-top:14px">Move at your own pace. Keep breathing comfortable and natural.</p>
+</div>
+</section>
+<section id="focus" class="panel hidden">
+<div class="card"><div class="eyebrow">Focus space</div><h2>Choose one thing that matters.</h2><p>Keep it small and realistic. You can return to the rest later.</p>
+<label for="task">My next intentional step</label><textarea id="task" placeholder="For example: reply to one important email..."></textarea>
+<label for="minutes">Focus time</label><div class="choices" id="durations"><button class="choice selected" data-min="10">10 minutes</button><button class="choice" data-min="15">15 minutes</button><button class="choice" data-min="25">25 minutes</button></div>
+<div class="stepnum" id="timerDisplay">10:00</div>
+<div class="row"><button id="timerStart">Start</button><button class="secondary" id="timerReset">Reset timer</button></div>
+<p class="small muted" id="timerMessage">When you're ready, begin with just this one step.</p>
+<button class="full secondary" id="taskDone" style="margin-top:12px">I've completed my step</button>
+</div>
+</section>
+<section id="reflect" class="panel hidden">
+<div class="card"><div class="eyebrow">Daily reflection</div><h2>What did you notice today?</h2><p>There is no score. This is simply a chance to understand your patterns.</p>
+<label for="reflection">My reflection</label><textarea id="reflection" placeholder="I noticed that..."></textarea>
+<button class="full" id="saveReflection">Save reflection</button><p id="reflectionStatus" class="small success"></p>
+</div>
+<div class="card"><h2>Your recent reflections</h2><div id="reflectionList" class="small muted">Your saved reflections will appear here.</div></div>
+</section>
+</main>
+<footer>Notice first. Choose next. 💜<br>Space Reset is a self-guided wellbeing tool, not medical or mental-health treatment.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const savedMood=localStorage.getItem('sr-mood');
+if(savedMood){$('#moodSaved').textContent='Today you checked in as: '+savedMood;document.querySelectorAll('#moods button').forEach(b=>{if(b.dataset.value===savedMood)b.classList.add('selected')})}
+document.querySelectorAll('#moods button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#moods button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');localStorage.setItem('sr-mood',b.dataset.value);$('#moodSaved').textContent='Saved: '+b.dataset.value}));
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='reflect')renderReflections();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const steps=[['Pause','Stop for a moment. You do not need to solve everything right now.','Notice your feet on the floor and let your shoulders soften.'],['Breathe','Take a gentle inhale, then let your exhale be easy and unforced.','Try three comfortable breaths. Do not strain or hold your breath.'],['Return','Notice where you are. Bring your attention back to this moment.','Choose one small next step when you feel ready.']];
+let step=0;function drawStep(){$('#stepNumber').textContent=(step+1)+' / 3';$('#stepTitle').textContent=steps[step][0];$('#stepText').textContent=steps[step][1];$('#stepPrompt').textContent=steps[step][2];$('#resetProgress').style.width=((step+1)/3*100)+'%';$('#backStep').disabled=step===0;$('#nextStep').textContent=step===2?'Start again':'Next';}
+$('#backStep').onclick=()=>{step=Math.max(0,step-1);drawStep()};$('#nextStep').onclick=()=>{step=step===2?0:step+1;drawStep()};drawStep();
+let selectedMin=10,remaining=600,interval=null;function format(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}function drawTimer(){$('#timerDisplay').textContent=format(remaining)}
+document.querySelectorAll('#durations button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#durations button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedMin=Number(b.dataset.min);remaining=selectedMin*60;clearInterval(interval);interval=null;$('#timerStart').textContent='Start';drawTimer()});
+$('#timerStart').onclick=()=>{if(interval){clearInterval(interval);interval=null;$('#timerStart').textContent='Resume';return}$('#timerStart').textContent='Pause';interval=setInterval(()=>{remaining--;drawTimer();if(remaining<=0){clearInterval(interval);interval=null;$('#timerStart').textContent='Start again';$('#timerMessage').textContent='Your focus session is complete. Take a moment before choosing what comes next.'}},1000)};
+$('#timerReset').onclick=()=>{clearInterval(interval);interval=null;remaining=selectedMin*60;$('#timerStart').textContent='Start';$('#timerMessage').textContent='When you are ready, begin with just this one step.';drawTimer()};
+$('#taskDone').onclick=()=>{let t=$('#task').value.trim();if(!t){$('#timerMessage').textContent='Write one small step first.';return}$('#timerMessage').textContent='Nice work. You completed: '+t;localStorage.setItem('sr-last-task',t)};
+$('#saveReflection').onclick=()=>{let v=$('#reflection').value.trim();if(!v){$('#reflectionStatus').textContent='Write a thought before saving.';return}let arr=JSON.parse(localStorage.getItem('sr-reflections')||'[]');arr.unshift({date:new Date().toLocaleDateString(),text:v});localStorage.setItem('sr-reflections',JSON.stringify(arr.slice(0,20)));$('#reflection').value='';$('#reflectionStatus').textContent='Your reflection is saved on this device.';renderReflections()};
+function renderReflections(){let arr=JSON.parse(localStorage.getItem('sr-reflections')||'[]');$('#reflectionList').innerHTML=arr.length?arr.map(x=>'<div style="border-bottom:1px solid var(--line);padding:10px 0"><strong>'+escapeHtml(x.date)+'</strong><br>'+escapeHtml(x.text)+'</div>').join(''):'Your saved reflections will appear here.'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

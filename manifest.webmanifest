@@ -1,0 +1,16 @@
+{
+  "name": "Space Reset by Calm With Mark",
+  "short_name": "Space Reset",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf9fd",
+  "theme_color": "#7963a0",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
